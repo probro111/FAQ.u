@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surprise!</title>
+    <style>
+        body {
+            background-color: #111;
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        .box {
+            text-align: center;
+            padding: 20px;
+            background: #222;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+        }
+        input {
+            padding: 10px;
+            font-size: 16px;
+            border: none;
+            border-radius: 6px;
+            margin-top: 10px;
+            width: 80%;
+            text-align: center;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #ff3b30;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 15px;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+        button:hover {
+            transform: scale(1.05);
+        }
+        /* Animation Classes */
+        .hidden {
+            display: none;
+        }
+        .fuck-you-text {
+            font-size: 3rem;
+            font-weight: 900;
+            color: #ff3b30;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) both, shake 0.5s infinite;
+        }
+        @keyframes popIn {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        @keyframes shake {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            20% { transform: translate(-3px, 5px) rotate(-1deg); }
+            40% { transform: translate(5px, -3px) rotate(1deg); }
+            60% { transform: translate(-3px, -2px) rotate(0deg); }
+            80% { transform: translate(2px, 3px) rotate(1deg); }
+            100% { transform: translate(1px, -2px) rotate(-1deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Step 1: Ask for Name -->
+    <div id="setup-box" class="box">
+        <h2>Enter your name to continue</h2>
+        <input type="text" id="name-input" placeholder="Your Name..." autocomplete="off">
+        <br>
+        <button onclick="startPrank()">Submit</button>
+    </div>
+
+    <!-- Step 2: The Animation Reveal -->
+    <div id="prank-box" class="box hidden">
+        <div id="animation-target" class="fuck-you-text"></div>
+    </div>
+
+    <script>
+        function startPrank() {
+            const name = document.getElementById('name-input').value.trim();
+            if (name === "") {
+                alert("Please enter a name!");
+                return;
+            }
+
+            // Hide the input box
+            document.getElementById('setup-box').classList.add('hidden');
+            
+            // Set the custom text
+            const target = document.getElementById('animation-target');
+            target.innerHTML = `FUCK YOU,<br>${name.toUpperCase()}!`;
+            
+            // Show the prank box
+            document.getElementById('prank-box').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
